@@ -1043,6 +1043,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "kobo-bookhound"
+version = "0.3.82"
+dependencies = [
+ "kobo-html",
+ "kobo-image",
+ "kobo-json",
+ "kobo-net",
+ "kobo-sdk",
+ "kobo-ui",
+]
+
+[[package]]
 name = "kobo-books"
 version = "0.3.82"
 dependencies = [
@@ -1242,6 +1254,10 @@ dependencies = [
 name = "kobo-dict"
 version = "0.3.82"
 dependencies = [
+ "kobo-doc",
+ "kobo-html",
+ "kobo-net",
+ "kobo-protocol",
  "unicode-normalization",
 ]
 
@@ -1353,6 +1369,23 @@ dependencies = [
  "kobo-profile",
  "kobo-sdk",
  "kobo-text",
+ "kobo-ui",
+]
+
+[[package]]
+name = "kobo-grimmory"
+version = "0.3.82"
+dependencies = [
+ "kobo-bookview",
+ "kobo-comic",
+ "kobo-image",
+ "kobo-json",
+ "kobo-net",
+ "kobo-policy",
+ "kobo-protocol",
+ "kobo-read",
+ "kobo-sdk",
+ "kobo-state",
  "kobo-ui",
 ]
 
@@ -1490,6 +1523,17 @@ name = "kobo-launcher"
 version = "0.3.82"
 dependencies = [
  "kobo-profile",
+ "kobo-sdk",
+ "kobo-ui",
+]
+
+[[package]]
+name = "kobo-libgen"
+version = "0.3.82"
+dependencies = [
+ "kobo-html",
+ "kobo-image",
+ "kobo-json",
  "kobo-sdk",
  "kobo-ui",
 ]
@@ -1813,6 +1857,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "kobo-shelfmark"
+version = "0.3.82"
+dependencies = [
+ "kobo-image",
+ "kobo-json",
+ "kobo-net",
+ "kobo-sdk",
+ "kobo-ui",
+]
+
+[[package]]
 name = "kobo-shell"
 version = "0.3.82"
 dependencies = [
@@ -2061,6 +2116,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "kobo-webbites"
+version = "0.3.82"
+dependencies = [
+ "kobo-bookview",
+ "kobo-doc",
+ "kobo-image",
+ "kobo-json",
+ "kobo-net",
+ "kobo-policy",
+ "kobo-protocol",
+ "kobo-read",
+ "kobo-sdk",
+ "kobo-ui",
+]
+
+[[package]]
 name = "kobo-wifi-trace"
 version = "0.3.82"
 dependencies = [
@@ -2096,6 +2167,7 @@ dependencies = [
  "kobo-abi",
  "kobo-app-store",
  "kobo-comic",
+ "kobo-dict",
  "kobo-frame-plan",
  "kobo-hal",
  "kobo-image",

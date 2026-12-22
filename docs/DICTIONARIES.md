@@ -42,7 +42,28 @@ it starts, so leave Cobalt and start it again to use a new one.
 
 Freely licensed StarDict dictionaries are published by several open
 dictionary projects and are packaged by most Linux distributions. Cobalt
-downloads none of them and does not ship one.
+ships none.
+
+## Downloading one on the reader
+
+An application can ask the runtime for reader.dict's free Wiktionary
+dictionary of one language (`DeviceRequest::InstallDictionary`, needing the
+`network` capability), list what is installed (`ReadDictionaries`) and
+remove one (`RemoveDictionary`). The runtime downloads the StarDict file in
+4 MB pieces, converts it on the reader, word forms included, and installs it
+as `reader-dict-LANG.cdict`. The request blocks until the dictionary is
+ready, a few minutes for the largest; the application says so on the panel
+first. Grimmory offers this from Words and dictionaries.
+
+## Large dictionaries
+
+A `.cdict` file is looked up where it lies instead of being read into
+memory, so it has no size limit beyond the card. It is UTF-8 text: a first
+line `# cobalt-dictionary=1`, `#` metadata (`name`, `language`, `entries`),
+then `key<TAB>headword<TAB>definition` lines sorted by key, the headword as
+lookups normalize it. A line with no headword, `key<TAB><TAB>other`, sends a
+form of a word (`went`, `cantaba`) to the entries of its word. A lookup is a
+binary search of about a dozen short reads.
 
 ## Where dictionaries live
 
@@ -76,7 +97,7 @@ reading	The act or practice of interpreting written text.
 
 Higher priority dictionaries are shown first; ties are ordered by dictionary
 name. Language tags use short BCP 47-style values such as `en`, `fr`, or
-`pt-BR`. Up to 32 files are read, each at most 8 MiB and 64 MiB in all; a
+`pt-BR`. Up to 32 files are read; TSV files at most 8 MiB each and 64 MiB in all; a
 headword is at most 128 bytes, a definition at most 4 KiB, and a lookup shows
 at most eight entries.
 A malformed line or file is skipped without disabling other dictionaries.

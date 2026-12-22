@@ -133,6 +133,10 @@ pub(super) fn outline(glyph: Glyph) -> &'static [&'static [Cmd]] {
         | Glyph::NoughtsCrosses
         | Glyph::CluedGrid
         | Glyph::ComicPanels
+        | Glyph::WebBites
+        | Glyph::Shelfmark
+        | Glyph::LibGen
+        | Glyph::Bookhound
         | Glyph::BoardPieces => &[],
     }
 }

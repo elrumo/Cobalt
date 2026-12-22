@@ -807,6 +807,126 @@ fn drawn_shapes(glyph: Glyph) -> Option<Vec<Shape>> {
             stroke(Path::line(542, LOW, 542, 458)),
             stroke(Path::line(417, 458, 354, HIGH)),
         ]),
+        // A window with a search field, and the bites taken out of its lower
+        // left: the mark WebBites is known by, in line art at the set's weight.
+        Glyph::WebBites => Some(vec![
+            stroke(
+                Path::new()
+                    .move_to(230, 140)
+                    .line_to(770, 140)
+                    .quad_to(880, 140, 880, 250)
+                    .line_to(880, 750)
+                    .quad_to(880, 860, 770, 860)
+                    .line_to(480, 860)
+                    .quad_to(470, 700, 310, 700)
+                    .quad_to(335, 560, 190, 560)
+                    .quad_to(245, 440, 120, 400)
+                    .line_to(120, 250)
+                    .quad_to(120, 140, 230, 140)
+                    .close(),
+            ),
+            stroke(Path::line(120, 330, 880, 330)),
+            stroke(Path::line(300, 235, 640, 235)),
+        ]),
+        // Shelfmark's own mark in line art: a ring with a dot either side, and
+        // in it a book with a download arrow on the cover and a ribbon below.
+        Glyph::Shelfmark => Some(vec![
+            stroke(Path::circle(500, 500, 455)),
+            Shape::Fill(Path::circle(150, 500, 30)),
+            Shape::Fill(Path::circle(850, 500, 30)),
+            stroke(
+                Path::new()
+                    .move_to(345, 200)
+                    .line_to(705, 200)
+                    .line_to(705, 680)
+                    .line_to(345, 680)
+                    .quad_to(295, 680, 295, 630)
+                    .line_to(295, 250)
+                    .quad_to(295, 200, 345, 200)
+                    .close(),
+            ),
+            stroke(Path::line(375, 200, 375, 680)),
+            stroke(Path::line(540, 300, 540, 500)),
+            stroke(
+                Path::new()
+                    .move_to(475, 440)
+                    .line_to(540, 505)
+                    .line_to(605, 440),
+            ),
+            stroke(
+                Path::new()
+                    .move_to(430, 680)
+                    .line_to(430, 775)
+                    .line_to(465, 745)
+                    .line_to(500, 775)
+                    .line_to(500, 680),
+            ),
+        ]),
+        // Bookhound's mark: a hound's head in profile, ear hanging, with a
+        // closed book held crosswise in its mouth, in a ring.
+        Glyph::Bookhound => Some(vec![
+            // The head: the back of the neck, the domed skull, the long
+            // muzzle to the nose, and the upper lip over the book.
+            stroke(
+                Path::new()
+                    .move_to(780, 930)
+                    .line_to(780, 420)
+                    .quad_to(780, 110, 500, 110)
+                    .quad_to(395, 110, 345, 205)
+                    .line_to(170, 315)
+                    .quad_to(85, 365, 105, 435)
+                    .quad_to(125, 490, 215, 495),
+            ),
+            // The jaw under the book, and the throat.
+            stroke(
+                Path::new()
+                    .move_to(520, 700)
+                    .quad_to(620, 725, 625, 810)
+                    .line_to(625, 930),
+            ),
+            // A long hound's ear, hanging from the crown.
+            stroke(
+                Path::new()
+                    .move_to(525, 185)
+                    .quad_to(705, 200, 700, 440)
+                    .quad_to(697, 600, 610, 590),
+            ),
+            Shape::Fill(Path::circle(405, 280, 40)),
+            Shape::Fill(Path::circle(120, 400, 45)),
+            // The book, held crosswise: its cover and its spine.
+            stroke(
+                Path::new()
+                    .move_to(95, 545)
+                    .line_to(520, 545)
+                    .line_to(520, 715)
+                    .line_to(95, 715)
+                    .close(),
+            ),
+            stroke(Path::line(180, 545, 180, 715)),
+        ]),
+        // LibGen's mark: an open book, its pages lifting from the spine, and an
+        // arrow coming down into the spine, a book arriving on the shelf.
+        Glyph::LibGen => Some(vec![
+            stroke(
+                Path::new()
+                    .move_to(500, 450)
+                    .quad_to(330, 360, 120, 400)
+                    .line_to(120, 790)
+                    .quad_to(330, 750, 500, 840)
+                    .quad_to(670, 750, 880, 790)
+                    .line_to(880, 400)
+                    .quad_to(670, 360, 500, 450)
+                    .close(),
+            ),
+            stroke(Path::line(500, 450, 500, 840)),
+            stroke(Path::line(500, 90, 500, 330)),
+            stroke(
+                Path::new()
+                    .move_to(400, 235)
+                    .line_to(500, 335)
+                    .line_to(600, 235),
+            ),
+        ]),
         Glyph::BoardPieces => Some(vec![
             frame(),
             stroke(Path::line(500, LOW, 500, HIGH)),

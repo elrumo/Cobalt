@@ -1,0 +1,20 @@
+[submodule "apps/webbites"]
+	path = apps/webbites
+	url = /Users/eliasruizmonserrat/Documents/local_projects/personalProjects/kobo/cobalt-webbites
+	branch = main
+[submodule "apps/grimmory"]
+	path = apps/grimmory
+	url = /Users/eliasruizmonserrat/Documents/local_projects/personalProjects/kobo/cobalt-grimmory
+	branch = main
+[submodule "apps/shelfmark"]
+	path = apps/shelfmark
+	url = /Users/eliasruizmonserrat/Documents/local_projects/personalProjects/kobo/cobalt-shelfmark
+	branch = main
+[submodule "apps/libgen"]
+	path = apps/libgen
+	url = /Users/eliasruizmonserrat/Documents/local_projects/personalProjects/kobo/cobalt-libgen
+	branch = main
+[submodule "apps/bookhound"]
+	path = apps/bookhound
+	url = /Users/eliasruizmonserrat/Documents/local_projects/personalProjects/kobo/cobalt-bookhound
+	branch = main

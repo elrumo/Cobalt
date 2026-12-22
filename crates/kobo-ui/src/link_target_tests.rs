@@ -228,6 +228,7 @@ fn a_continued_line_shares_space_across_highlights_and_keeps_the_last_word_tappa
             next: ActionId(2),
             menu: Some(ActionId(3)),
             position: None,
+            ..PageTurns::new(ActionId(1), ActionId(2))
         });
         let layout = screen.layout_for(&CLARA_BW_METRICS);
         let link = layout

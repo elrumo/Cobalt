@@ -1,39 +1,33 @@
 # sweep: --seed-root examples/books/fixtures/chapters
-# The place at the foot of the page, on The Lock Keeper's Year, a sample of
-# four short chapters with a contents list. A page given the whole panel says
-# nothing. With the bar kept, every page says which it is and how many are
-# left in its chapter, and the line keeps its own size when the type of the
+# The header and footer on The Lock Keeper's Year, a sample of four short
+# chapters with a contents list. As on the stock reader, the chapter is
+# counted over the page and the book under it, a bar along the foot fills as
+# the book is read, and both lines keep their own size when the type of the
 # book is made larger.
 wait-for Lock Keeper
 tap The Lock Keeper
-wait-for Spring
-expect-missing Page 1 of
-shot books-place-whole-page
-tap-id reader-controls
-wait-for Page 1 of
-tap-id reader-full-page
-wait-idle
-expect Page 1 of 8
-expect 1 page left in the chapter
+wait-for Spring · 1 of 2
+expect LOCK KEEPER
+expect · 1 of 8
+clean
 shot books-place
 page next
-wait-for Page 2 of 8
-expect Last page of the chapter
+wait-for Spring · 2 of 2
+expect · 2 of 8
 shot books-place-chapter-end
 page next
-wait-for Page 3 of 8
-expect Summer
-expect 1 page left in the chapter
-# A notice takes its room from the words, and the place stays under it.
+wait-for Summer · 1 of 2
+expect · 3 of 8
+# A notice takes its room from the words, and the footer stays under it.
 page back
 page back
-wait-for Page 1 of 8
+wait-for · 1 of 8
 page back
 wait-for This is the first page.
-expect Page 1 of 8
+expect · 1 of 8
 shot books-place-notice
-# Larger type makes more pages of the same chapter, and the line under them
-# is the size it was.
+# Larger type makes more pages of the same chapter, and the lines under and
+# over them are the size they were.
 tap-id reader-controls
 wait-for 100%
 tap-id reader-size-5
@@ -44,12 +38,18 @@ tap-id reader-size-6
 wait-for 130%
 tap-id 4294967295
 wait-idle
-expect Page 1 of 12
-expect 2 pages left in the chapter
+expect · 1 of 12
 shot books-place-larger
-# Giving the page the whole panel takes the line away with the bar.
+# The progress screen counts them another way, or takes them away.
 tap-id reader-controls
-tap-id reader-full-page
+tap-id reader-foot
+wait-for Reading progress
+clean
+shot books-place-progress
+tap-id reader-head-percent
+tap-id reader-foot-off
+tap-id reader-foot-bar
+tap-id 4294967295
 wait-idle
-expect-missing left in the chapter
-expect-missing Aa
+expect Spring ·
+expect-missing · 1 of 12

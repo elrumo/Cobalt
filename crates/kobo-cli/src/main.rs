@@ -79,7 +79,6 @@ mod panel;
 mod setup;
 mod sha256;
 mod sidekick;
-mod stardict;
 mod steps;
 mod sync;
 mod tailnet;
@@ -132,6 +131,9 @@ const INSTALLED_PACKAGES: &[(&str, Option<&str>)] = &[
     ("kobo-books", None),
     ("kobo-sidekick", None),
     ("kobo-store", None),
+    ("kobo-webbites", None),
+    ("kobo-grimmory", None),
+    ("kobo-libgen", None),
 ];
 /// Applications released through Store, including the initial built-in copies
 /// that users can update, remove and reinstall independently of Cobalt.
@@ -241,6 +243,14 @@ const START_SCRIPT: &str = "\
 # stock reader, so nothing here needs undoing by hand.
 set -e
 root=/mnt/onboard/.adds/cobalt
+# NickelMenu moves its plugin aside while it starts and puts it back some
+# seconds later. Stopping the reader inside that window strands it aside, and
+# the reader comes back with no menu and so no way into Cobalt. The reader is
+# running and its menu was tapped, so NickelMenu started: put it back now.
+nm=/usr/local/Kobo/imageformats/libnm.so
+if [ -f \"$nm.failsafe\" ] && [ ! -e \"$nm\" ]; then
+  mv \"$nm.failsafe\" \"$nm\" && sync || true
+fi
 # `kobo setup` may leave only a public key here. The reader's
 # root-owned menu action can finish the step a USB volume cannot.
 staged_key=\"$root/bootstrap/authorized_key\"

@@ -2010,6 +2010,7 @@ fn ui_spans(spans: &[CardTextSpan]) -> Vec<RichTextSpan> {
             start: span.start,
             end: span.end,
             presentation: TextPresentation {
+                word_space: 0,
                 strong: span.style.strong,
                 emphasis: span.style.emphasis,
                 underline: span.style.underline,

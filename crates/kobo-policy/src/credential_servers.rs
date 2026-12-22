@@ -13,6 +13,8 @@ pub fn may_set(app: &str, name: &str) -> bool {
         || (app == "readeck" && name == "readeck")
         || (app == "linkwarden" && name == "linkwarden")
         || (app == "post" && name == "hermes-post")
+        || (app == "webbites" && name == "webbites")
+        || (app == "grimmory" && matches!(name, "grimmory" | "grimmory-login"))
 }
 
 pub(crate) fn path(root: &Path, app: &str, name: &str) -> Option<PathBuf> {
@@ -143,6 +145,9 @@ mod tests {
             ("readlater", "wallabag"),
             ("readeck", "readeck"),
             ("linkwarden", "linkwarden"),
+            ("webbites", "webbites"),
+            ("grimmory", "grimmory"),
+            ("grimmory", "grimmory-login"),
         ] {
             assert!(may_set(app, name), "{app}/{name}");
             assert!(!may_set(app, "other"), "{app} set an undeclared name");

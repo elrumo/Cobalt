@@ -14,6 +14,8 @@ use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
 
 #[path = "linkwarden_credentials.rs"]
 mod linkwarden;
+#[path = "grimmory_credentials.rs"]
+mod grimmory;
 #[path = "miniflux_credentials.rs"]
 mod miniflux;
 #[path = "post_credentials.rs"]
@@ -22,6 +24,8 @@ mod post;
 mod readeck;
 #[path = "credential_servers.rs"]
 pub mod servers;
+#[path = "../../../apps/webbites/policy/webbites_credentials.rs"]
+mod webbites;
 use std::path::{Path, PathBuf};
 
 /// The directory below the owner secret root reserved for app-entered values.
@@ -310,6 +314,10 @@ pub fn allowed_request_with_server(
                 miniflux::allowed(credential, server, url, usage, body, content_type)
             } else if app == "post" {
                 post::allowed(credential, server, url, usage, body, content_type)
+            } else if app == "grimmory" {
+                grimmory::allowed(credential, server, url, usage, body, content_type)
+            } else if app == "webbites" {
+                webbites::allowed(credential, server, url, usage, body, content_type)
             } else {
                 servers::allowed(app, credential, server, url, usage)
             }

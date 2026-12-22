@@ -163,6 +163,34 @@ const MANAGED_BUILTINS: &[BuiltinApp] = &[
         glyph: Glyph::Checklist,
         capabilities: &[],
     },
+    BuiltinApp {
+        id: "grimmory",
+        title: "Grimmory",
+        label: "Grimmory",
+        summary: "Browse, download and read your Grimmory library. Sign in by QR code.",
+        version: "1.0.0",
+        glyph: Glyph::Books,
+        capabilities: &["network", "frontlight-control"],
+    },
+    BuiltinApp {
+        id: "webbites",
+        title: "WebBites",
+        label: "WebBites",
+        summary: "Read your WebBites feeds and bookmarks. Sign in by QR code.",
+        version: "1.0.0",
+        glyph: Glyph::WebBites,
+        capabilities: &["network"],
+    },
+    BuiltinApp {
+        id: "libgen",
+        title: "LibGen",
+        label: "LibGen",
+        summary:
+            "Search Library Genesis and download EPUBs straight onto your Kobo. No server needed.",
+        version: "1.0.0",
+        glyph: Glyph::LibGen,
+        capabilities: &["network"],
+    },
 ];
 
 const SYSTEM_APPS: &[BuiltinApp] = &[
@@ -1906,6 +1934,10 @@ fn glyph(name: &str) -> Option<Glyph> {
         "photo" => Glyph::Photo,
         "keyboard" => Glyph::Keyboard,
         "sunrise" => Glyph::Sunrise,
+        "webbites" => Glyph::WebBites,
+        "shelfmark" => Glyph::Shelfmark,
+        "libgen" => Glyph::LibGen,
+        "bookhound" => Glyph::Bookhound,
         _ => return None,
     })
 }

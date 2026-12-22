@@ -354,7 +354,7 @@ impl State {
             Outcome::Changed => Heard::Moved,
             // Nothing is kept for a printed document, so there is never a
             // save to try again.
-            Outcome::RetrySave | Outcome::Elsewhere => Heard::Quiet,
+            Outcome::RetrySave | Outcome::Elsewhere | Outcome::Jump(_) => Heard::Quiet,
         }
     }
 

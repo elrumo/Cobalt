@@ -1275,7 +1275,42 @@ fn a_reading_screens_middle_column_survives_the_wire() {
             .map(|turns| turns.with_menu(ActionId(13)).with_position(4, 12));
         screen
     };
-    for screen in [plain, with_menu] {
+    let with_foot = {
+        let mut screen = with_menu.clone();
+        screen.page_turns = screen.page_turns.map(|turns| turns.with_foot(ActionId(14)));
+        screen
+    };
+    let with_pinch = |screen: &Screen| {
+        let mut screen = screen.clone();
+        screen.page_turns = screen.page_turns.map(PageTurns::with_pinch);
+        screen
+    };
+    let styled = {
+        let mut screen = with_pinch(&with_foot);
+        screen.page_turns = screen.page_turns.map(|turns| {
+            turns.with_style(kobo_ui::TurnStyle {
+                zones: kobo_ui::TapZones::TopAndBottom,
+                by: kobo_ui::TurnBy::Swipes,
+                keys_swapped: true,
+            })
+        });
+        screen
+    };
+    let lit = {
+        let mut screen = with_pinch(&plain);
+        screen.page_turns = screen.page_turns.map(PageTurns::with_edge_light);
+        screen
+    };
+    let shown = |screen: &Screen| {
+        let mut screen = screen.clone();
+        screen.page_turns = screen
+            .page_turns
+            .map(|turns| turns.with_dark().with_clean().with_inset(3));
+        screen
+    };
+    let dark = shown(&lit);
+    let pinched = [with_pinch(&plain), with_pinch(&with_foot), styled, lit, dark];
+    for screen in [plain, with_menu, with_foot].into_iter().chain(pinched) {
         let expected = screen.page_turns;
         let frame = Frame {
             version: VERSION,
@@ -1985,8 +2020,14 @@ fn listed_at(version: u8, glyph: Glyph) -> Glyph {
 
 #[test]
 fn the_glyphs_added_with_protocol_eighteen_are_the_thirty_four_application_marks_and_the_bell() {
-    assert_eq!(app_marks().count(), 35);
+    // Thirty-four application marks, the bell, and the WebBites, Shelfmark,
+    // LibGen and Bookhound marks.
+    assert_eq!(app_marks().count(), 39);
     assert!(app_marks().any(|glyph| glyph == Glyph::Bell));
+    assert!(app_marks().any(|glyph| glyph == Glyph::WebBites));
+    assert!(app_marks().any(|glyph| glyph == Glyph::Shelfmark));
+    assert!(app_marks().any(|glyph| glyph == Glyph::LibGen));
+    assert!(app_marks().any(|glyph| glyph == Glyph::Bookhound));
 }
 
 #[test]
@@ -2205,4 +2246,30 @@ fn pinch_actions_round_trip_with_or_without_a_hold() {
         message: Message::SetScreen(plain.with_pinch_zoom(ActionId::BACK, ActionId(42))),
     };
     assert!(encode(&frame).is_err());
+}
+
+#[test]
+fn a_chart_of_chapters_survives_the_wire_and_too_many_columns_are_cut() {
+    let chart = |bars: Vec<u8>| {
+        Screen::new(
+            1,
+            vec![kobo_ui::Node::Chart {
+                id: NodeId(2),
+                bars,
+                read: 3,
+            }],
+        )
+    };
+    for (sent, kept) in [
+        (vec![10, 100, 40, 0], vec![10, 100, 40, 0]),
+        (vec![50; 80], vec![50; kobo_ui::MAX_CHART_BARS]),
+    ] {
+        let frame = Frame {
+            version: VERSION,
+            request_id: 4,
+            message: Message::SetScreen(chart(sent)),
+        };
+        let back = decode(&encode(&frame).expect("encodes")).expect("decodes");
+        assert_eq!(back.message, Message::SetScreen(chart(kept)));
+    }
 }

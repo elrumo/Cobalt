@@ -124,7 +124,14 @@ impl Reader {
         {
             return published;
         }
-        let alignment = match self.line_ends {
+        // What the reader chose under "Aa" comes first; "Book" leaves it to
+        // the line ends.
+        let ends = match self.look.align {
+            crate::look::Align::Book => self.line_ends,
+            crate::look::Align::Left => LineEnds::Ragged,
+            crate::look::Align::Justify => LineEnds::Justified,
+        };
+        let alignment = match ends {
             LineEnds::AsPublished => published.alignment,
             LineEnds::Justified => ParagraphAlignment::Justify,
             LineEnds::Ragged => ParagraphAlignment::Start,

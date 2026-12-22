@@ -53,16 +53,16 @@ expect-state /device#/frontlightPercent 20
 tap-id 4294967295
 wait-idle
 expect-missing 20%
-# Show bar keeps the bar over the page while reading, with the place said at
-# the foot of the page under it, and both go when it is turned off again.
+# Show bar keeps the bar over the page while reading, and it goes when it is
+# turned off again. The footer says the place under the page either way.
 expect-missing Aa
-expect-missing Page 1 of
+expect · 1 of
 tap-id reader-controls
 tap Show bar
 wait-idle
 expect Aa
 expect-missing 100%
-expect Page 1 of
+expect · 1 of
 shot books-bar-kept
 tap-id reader-controls
 tap Full page

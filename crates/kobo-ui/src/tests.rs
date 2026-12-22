@@ -1675,3 +1675,61 @@ fn short_actions_keep_a_finger_target_without_spanning_the_panel() {
         assert_eq!(screen.hit_test(rect.x + rect.width + 1, rect.y + 1), None);
     }
 }
+
+/// A justified paragraph reaches both edges on every line but its last, a
+/// paragraph that goes on over the page reaches them on its last line here
+/// too, and the reader's margins draw the page's sides in.
+#[test]
+fn justified_lines_reach_both_edges_and_the_margin_draws_them_in() {
+    let words = "The old man was dead and the night was still and the lamp burned low over \
+                 the floor where the boards had been lifted and laid back again with care";
+    let laid = |text: &str, inset: u8| {
+        Screen::new(
+            1,
+            vec![Node::RichText {
+                id: NodeId(1),
+                text: text.into(),
+                spans: Vec::new(),
+                links: Vec::new(),
+                presentation: ParagraphPresentation {
+                    alignment: ParagraphAlignment::Justify,
+                    ..ParagraphPresentation::default()
+                },
+                selection: None,
+                formulae: Vec::new(),
+            }],
+        )
+        .with_reading(true)
+        .with_page_turns(ActionId(1), ActionId(2))
+        .with_page_turns_inset(inset)
+        .layout()
+    };
+    // Each line's runs, as (left, right).
+    let lines = |layout: &Layout| {
+        let mut lines: Vec<(i32, i32, i32)> = Vec::new();
+        for node in &layout.nodes {
+            if matches!(node.kind, LayoutKind::RichText(_) | LayoutKind::JustifiedText(..)) {
+                let right = node.rect.x + node.rect.width;
+                match lines.iter_mut().find(|line| line.0 == node.rect.y) {
+                    Some(line) => line.2 = line.2.max(right),
+                    None => lines.push((node.rect.y, node.rect.x, right)),
+                }
+            }
+        }
+        lines
+    };
+    let metrics = CLARA_BW_METRICS;
+    let margin = metrics.screen_margin();
+    let right_edge = margin + metrics.page_text_width(0);
+    let whole = lines(&laid(words, 0));
+    assert!(whole.len() >= 3, "{whole:?}");
+    for (_, left, right) in &whole[..whole.len() - 1] {
+        assert_eq!(*left, margin);
+        assert!((right_edge - right).abs() <= 2, "{right} short of {right_edge}");
+    }
+    let (_, _, last) = whole[whole.len() - 1];
+    assert!(right_edge - last > 20, "the paragraph's own last line is spread");
+    let inset = lines(&laid(words, 3));
+    assert_eq!(inset[0].1, margin + metrics.page_inset(3));
+    assert!(inset.len() > whole.len(), "a narrower page holds less on a line");
+}

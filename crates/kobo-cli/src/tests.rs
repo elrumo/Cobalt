@@ -1219,8 +1219,9 @@ fn every_installed_package_is_a_member_of_this_workspace() {
         } else {
             format!("examples/{}", name.trim_start_matches("kobo-"))
         };
+        let app = format!("\"apps/{}\"", name.trim_start_matches("kobo-"));
         assert!(
-            manifest.contains(&format!("\"{directory}\"")),
+            manifest.contains(&format!("\"{directory}\"")) || manifest.contains(&app),
             "{name} is packaged but {directory} is not a workspace member"
         );
     }
@@ -1487,6 +1488,56 @@ fn the_start_script_begins_the_log_and_a_start_after_an_update_adds_to_it() {
     // And the next ordinary start begins the log again, so it does not grow
     // without end.
     assert_eq!(start(false), "started --present settled=no\n");
+    let _ = fs::remove_dir_all(&scratch);
+}
+
+/// A session started inside NickelMenu's failsafe window would otherwise
+/// leave the plugin renamed aside, and the reader would come back without the
+/// menu that is the way into Cobalt.
+#[cfg(unix)]
+#[test]
+fn the_start_script_puts_nickelmenu_back_before_stopping_the_reader() {
+    use std::os::unix::fs::PermissionsExt as _;
+    let scratch = std::env::temp_dir().join(format!("kobo-start-nm-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&scratch);
+    let root = scratch.join("cobalt");
+    let plugins = scratch.join("imageformats");
+    fs::create_dir_all(root.join("bin")).expect("an installation");
+    fs::create_dir_all(&plugins).expect("a plugin folder");
+    fs::write(root.join("bin/kobod"), "#!/bin/sh\n").expect("a runtime");
+    fs::set_permissions(root.join("bin/kobod"), fs::Permissions::from_mode(0o755))
+        .expect("executable");
+    let script = super::START_SCRIPT
+        .replace("/mnt/onboard/.adds/cobalt", &root.to_string_lossy())
+        .replace(
+            "/mnt/onboard/kobod.txt",
+            &scratch.join("log").to_string_lossy(),
+        )
+        .replace("/usr/local/Kobo/imageformats", &plugins.to_string_lossy());
+    let path = scratch.join("start.sh");
+    fs::write(&path, script).expect("the script");
+    let start = || {
+        assert!(Command::new("/bin/sh")
+            .arg(&path)
+            .status()
+            .expect("sh")
+            .success())
+    };
+
+    fs::write(plugins.join("libnm.so.failsafe"), "plugin").expect("aside");
+    start();
+    assert_eq!(
+        fs::read_to_string(plugins.join("libnm.so")).expect("back"),
+        "plugin"
+    );
+    assert!(!plugins.join("libnm.so.failsafe").exists());
+    // A plugin already in place is never replaced by an older one aside.
+    fs::write(plugins.join("libnm.so.failsafe"), "old").expect("aside");
+    start();
+    assert_eq!(
+        fs::read_to_string(plugins.join("libnm.so")).expect("kept"),
+        "plugin"
+    );
     let _ = fs::remove_dir_all(&scratch);
 }
 
